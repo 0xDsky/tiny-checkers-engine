@@ -1,8 +1,9 @@
 # tiny-checkers-engine
 
-[![make.fun](https://img.shields.io/badge/make.fun-tiny--checkers--01--run--20261201-blue)](https://make.fun/bounty/tiny-checkers-01-run-20261201)
+[![make.fun · tiny-checkers-01-run-20261201](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201)
+[![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/0xDsky/tiny-checkers-engine/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201)
+[![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/0xDsky/tiny-checkers-engine/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](https://www.python.org/)
 
 The strongest checkers engine in 4 KB of Python. Entry for the
 [make.fun competition](https://make.fun/bounty/tiny-checkers-01-run-20261201)
@@ -28,8 +29,8 @@ engines over HTTP, as the competition env requires.
   The score is maintained incrementally on make/unmake, never recomputed.
 - **Move generation:** single-pass fused generator — captures are
   compulsory, multi-jumps are found by in-place DFS (crowning ends the
-  move), quiet moves only when no capture exists. Cross-checked against
-  the env referee on 100+ positions: identical legal-move sets.
+  move), quiet moves only when no capture exists (verified vs env
+  referee on 100+ positions).
 - **Speed:** ~100,000+ nodes/second in CPython, so 40,000 nodes cost
   ~0.4 s/move and a full 24-game trial finishes in ~290 s of the 360 s
   thinking clock.
@@ -44,11 +45,8 @@ engines over HTTP, as the competition env requires.
 | trial-0 (`main.py` as submitted) | 2 / 16 / 6 | ~1020 |
 | **mean** | | **~1070** |
 
-The dev engine and the submitted `main.py` are behaviour-identical
-(same search values and node counts at fixed depths 6/8/10); the
-trial-to-trial spread is the house ladder's fresh per-run variation and
-the adaptive level mix. For reference: 6,000 nodes/move graded Elo 848,
-20,000 nodes/move graded Elo 967.
+Dev engine and `main.py` are behaviour-identical; 6k nodes → Elo 848,
+20k → 967.
 
 ## Layout
 
@@ -62,6 +60,3 @@ The engine talks to the competition env at `$MAKEFUN_ENV_URL`:
 ```sh
 MAKEFUN_ENV_URL=http://127.0.0.1:PORT python3 main.py
 ```
-
-It loops `POST /game` → plays its moves via `POST /move` → repeats until
-the trial reports `{"status": "done"}`.
